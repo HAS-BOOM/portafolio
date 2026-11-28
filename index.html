@@ -9,14 +9,13 @@
     <link rel="stylesheet" href="Style.css?v=9">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
     <video autoplay muted loop id="bg-video">
         <source src="Nieve.mp4" type="video/mp4">
     </video>
     <div class="Lineas">
         <section id="pantalla" class="content-pantalla">
-            <nav class="boton-content">
+            <nav class="boton-content" id="menu-navegacion">
                 <a href="#Inicio" class="boton"> Inicio </a>
                 <a href="#Introduccion" class="boton"> Introduccion </a>
                 <a href="#Biografia" class="boton"> Mini biografia</a>
@@ -24,8 +23,8 @@
                 <a href="#Durante_las_clases" class="boton"> Las clases </a>
                 <a href="#Actividades" class="boton"> Actividades </a>
                 <a href="#Mi_experiencia_curso" class="boton"> Mi experiencia en el curso </a>
-                <hr class="hr_botones">
             </nav>
+            <hr class="hr_botones">
             <section id="Inicio" class="Inicio">
                 <div class="titulo-estilo">
                     <h1 class="Titulo-introduccion"> Portafolio: Un vistazo a mis pasiones y experiencia académica </h1>
@@ -152,7 +151,7 @@
                 </section>
                 <section id="Durante_las_clases" class="Durante_las_clases">
                     <h1 class="section-tittle"> Clases </h1>
-                    <p class="nota-ia">(Algunas retroalimentaciones son breves, ya que me basé en mi memoria y apuntes)</p>
+                    <h2 class="nota-ia">(Algunas retroalimentaciones son breves, ya que me basé en mi memoria y apuntes)</h2>
                     <div class="card">
                         <div class="nombre_carta" id="clase-1">
                             <div class="card-inner">
@@ -302,11 +301,30 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="nombre_carta" id="clase-8">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <span class="badge-clase">08 · Diferentes areas de Univalle</span>
+                                    <h2> Octava clase </h2>
+                                    <p>Pasa el cursor o el dedo aquí, please</p>
+                                </div>
+                                <div class="card-back">
+                                    <h2> Octava clase clase </h2>
+                                    <hr>
+                                    <p class="descripcion">
+                                        La clase al principio no fue nada fuera de lo comun, ya que se baso principalmente en como estabamos llevando
+                                        la semana con tareas etc. para despues realizar una actividad grupal, como la anterior clase, pero sobre una area
+                                        en especifico de Univalle, a mi grupo le toco la politica de investigacion, ahi pudimos analizar distintos objetivos 
+                                        ademas de que hay muchavrelacion entre univalle y la investigacion.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
                 <section id="Actividades" class="Actividades">
                     <h1 class="section-tittle"> Actividades </h1>
-                    <h2 class="nota-ia">(Algunas imagenes fueron creadas con I.A para dar interactividad)</h2>
+                    <h2 class="nota-ia"> Algunas imagenes fueron creadas con I.A para dar interactividad</h2>
                     <div class="galeria-actividades">
                         <article class="tarjeta-actividad">
                             <img src="Actividad_1.png" alt="Actividad 1" class="foto-actividad">
@@ -357,7 +375,6 @@
                                 </p>
                             </div>
                         </article>
-                        </article>
                         <article class="tarjeta-actividad">
                             <img src="Designer.png" alt="Actividad 4" class="foto-actividad">
                             <div class="contenido-actividad">
@@ -368,6 +385,31 @@
                                     sobre una herramienta, pude identificar que las herramientas sobre organizacion pueden ser muy utiles, 
                                     en especial "Notion" que fue la que se me asignado, y es util porque permite organizar y priorizar tareas,
                                     fue tal el caso que hasta el dia de hoy la sigo usando.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="tarjeta-actividad">
+                            <img src="nose.png" alt="Actividad 4" class="foto-actividad">
+                            <div class="contenido-actividad">
+                                <h2> Actividad : No actividad </h2>
+                                <hr>
+                                <p class="descripcion">
+                                    Esta era una actividad no entregable. Sim embargo, durante esta actividad teniamos que ver de manera general,
+                                    un documento la cual contenia informarcion sobre la carrera de tecnologia en desarrollo de software,
+                                    dicha informacion era: Perfil ocupacional, duracion del curso, temas de investigacion etc. con el fin de 
+                                    responder algunas preguntas de la profe.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="tarjeta-actividad">
+                            <img src="Univalle.png" alt="Actividad 4" class="foto-actividad">
+                            <div class="contenido-actividad">
+                                <h2> Actividad : La investigacion en Univalle </h2>
+                                <hr>
+                                <p class="descripcion">
+                                    Esta actividad expositiva, estaba enfocado en entrar al sitio web de univalle, para adentrarnos en el apartado de investigacion,
+                                    el cual al leerlo deducimos que no solo es algo "opcional", ya uqe edentro de la universidad del valle la investigaciones es 
+                                    fundamental, teniendo objetivos especificos como la formacion, mejora de aspectos intelectuales y Promover la investigación interdisciplinaria, transdisciplinaria etc.
                                 </p>
                             </div>
                         </article>

@@ -31,6 +31,66 @@ body {
     min-height: 100vh;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
 }
+.boton-content {
+    position: sticky;
+    top: 12px;
+    z-index: 999;
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 20px auto;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 15px 16px;
+    border-radius: 18px;
+    transition: all 0.35s ease;
+}
+
+.boton-content.menu-fijo {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 8px 14px;
+    gap: 8px;
+}
+
+.boton {
+    border-radius: 12px;
+    background-color: rgba(83, 70, 70, 0.45);
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(0, 0, 0, 0.7);
+    color: #2b2b48;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.boton-content.menu-fijo .boton {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #000000;
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.boton:hover,
+.boton.seccion-activa {
+    transform: translateY(-4px) scale(1.04);
+    background-color: #ffffff !important;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+    color: #030303 !important;
+    border-color: #ffffff !important;
+}
 
 html {
     scroll-behavior: smooth;
@@ -727,6 +787,49 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
 #clase-7 .card-back {
     border: 2px solid #c8102e;
     box-shadow: 0 8px 25px rgba(200, 16, 46, 0.25);
+}
+
+#clase-8 .card-front {
+    border-top: 5px solid #c8102e;
+    border-bottom: 4px solid #0284c7;
+    background-color: #ffffff;
+    background-image: radial-gradient(rgba(2, 132, 199, 0.16) 1.2px, transparent 1.2px);
+    background-size: 16px 16px;
+    overflow: hidden;
+}
+
+#clase-8 .badge-clase {
+    background: linear-gradient(90deg, #fde8eb, #e0f2fe);
+    color: #9f1239;
+    border: 1px solid rgba(2, 132, 199, 0.35);
+}
+
+#clase-8 .card-front::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 2px solid rgba(2, 132, 199, 0.25);
+    animation: pulsoInvestigacion 3s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes pulsoInvestigacion {
+    0% {
+        transform: scale(0.4);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+}
+
+#clase-8 .card-back {
+    border: 2px solid #0284c7;
+    border-top: 5px solid #c8102e;
+    box-shadow: 0 8px 25px rgba(2, 132, 199, 0.25);
 }
 
 @media screen and (max-width: 768px) {

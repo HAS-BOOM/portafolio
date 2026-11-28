@@ -1,3 +1,31 @@
+const menuNav = document.getElementById("menu-navegacion");
+const enlacesMenu = document.querySelectorAll("#menu-navegacion .boton");
+const seccionesPagina = document.querySelectorAll("#Inicio, #Introduccion, #Biografia, #mis_intereses, #Durante_las_clases, #Actividades, #Mi_experiencia_curso");
+
+window.addEventListener("scroll", () => {
+    if (menuNav) {
+        if (window.scrollY > 120) {
+            menuNav.classList.add("menu-fijo");
+        } else {
+            menuNav.classList.remove("menu-fijo");
+        }
+    }
+
+    let seccionActual = "";
+    seccionesPagina.forEach(sec => {
+        const topSeccion = sec.offsetTop - 220;
+        if (window.scrollY >= topSeccion) {
+            seccionActual = sec.getAttribute("id");
+        }
+    });
+
+    enlacesMenu.forEach(enlace => {
+        enlace.classList.remove("seccion-activa");
+        if (enlace.getAttribute("href") === `#${seccionActual}`) {
+            enlace.classList.add("seccion-activa");
+        }
+    });
+});
 const subtitulo = document.querySelector(".subtitulo");
 if (subtitulo) {
     const textoOriginal = subtitulo.textContent;
