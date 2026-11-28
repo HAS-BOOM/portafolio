@@ -63,11 +63,6 @@ window.addEventListener("scroll", () => {
     }
 });
 
-if (btnArriba) {
-    btnArriba.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-}
 const musica = document.getElementById("musica-fondo");
 const btnMusica = document.getElementById("btn-musica");
 
@@ -208,3 +203,63 @@ if (cartaIA) {
         portadaIA.classList.remove("ia-revelada");
     });
 }
+document.addEventListener("DOMContentLoaded", () => {
+  const globoEl = document.getElementById("globo-mensaje");
+  const textoEl = document.getElementById("texto-mascota");
+  const cerrarBtn = document.getElementById("cerrar-globo");
+  const personajeEl = document.getElementById("personaje-btn");
+
+  const mensajesSecciones = {
+    Inicio: "¡Hola! Estás en el inicio. Desliza hacia abajo y te cuento sobre cada parte.",
+    Introduccion: "Aquí te presento de qué trata este portafolio y los objetivos del curso.",
+    Biografia: "Esta es mi mini biografía: un poco sobre quién soy, lo que estudio y mi enfoque.",
+    mis_intereses: "En esta sección comparto lo que me apasiona. ¡Haz clic en las tarjetas centrales!",
+    Durante_las_clases: "Aquí resumo lo aprendido en clase, herramientas vistas y conceptos clave.",
+    Actividades: "Estos son los trabajos y prácticas desarrolladas durante el curso.",
+    Experiencia: "Mi balance personal y conclusiones finales sobre toda esta experiencia."
+  };
+
+  let seccionActiva = "";
+
+  function animarSalto() {
+    if (!personajeEl) return;
+    personajeEl.classList.remove("salto");
+    void personajeEl.offsetWidth;
+    personajeEl.classList.add("salto");
+  }
+
+  function actualizarMensajeScroll() {
+    const scrollPos = window.scrollY + window.innerHeight * 0.45;
+
+    for (const id in mensajesSecciones) {
+      const seccion = document.getElementById(id);
+      if (seccion) {
+        const top = seccion.offsetTop;
+        const height = seccion.offsetHeight;
+
+        if (scrollPos >= top && scrollPos < top + height) {
+          if (seccionActiva !== id) {
+            seccionActiva = id;
+            textoEl.textContent = mensajesSecciones[id];
+            globoEl.classList.remove("globo-oculto");
+            animarSalto();
+          }
+          break;
+        }
+      }
+    }
+  }
+
+  window.addEventListener("scroll", actualizarMensajeScroll);
+  actualizarMensajeScroll();
+
+  cerrarBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    globoEl.classList.add("globo-oculto");
+  });
+
+  personajeEl.addEventListener("click", () => {
+    globoEl.classList.toggle("globo-oculto");
+    animarSalto();
+  });
+});
