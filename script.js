@@ -209,17 +209,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const cerrarBtn = document.getElementById("cerrar-globo");
   const personajeEl = document.getElementById("personaje-btn");
 
+  // 1. Mensajes al hacer scroll por sección
   const mensajesSecciones = {
-    Inicio: "¡Hola! Estás en el inicio. Desliza hacia abajo y te cuento sobre cada parte.",
-    Introduccion: "Aquí te presento de qué trata este portafolio y los objetivos del curso.",
-    Biografia: "Esta es mi mini biografía: un poco sobre quién soy, lo que estudio y mi enfoque.",
-    mis_intereses: "En esta sección comparto lo que me apasiona. ¡Haz clic en las tarjetas centrales!",
-    Durante_las_clases: "Aquí resumo lo aprendido en clase, herramientas vistas y conceptos clave.",
-    Actividades: "Estos son los trabajos y prácticas desarrolladas durante el curso.",
+    Inicio: "Holaaa, como estas?? espero bien, este trabajo fue hecho con muchas horas de cafe y trasnochadas :)",
+    Introduccion: "En este apartado hay una pequeña informacion o induccion de que va el trabajo ",
+    Biografia: "Quiere conocer mas de mi? este lugar es el indicado, si no quieres saber mi, sigue bajando",
+    mis_intereses: "Aqui podras encontrar algo sobre mi principales gusto y hobbies",
+    Durante_las_clases: "Aqui tenemos lo mas importante una retro-alimentacion de las clases",
+    Actividades: "Aqui tenemos todos los trabajos presentados, ya sean grupales, entregables o individuales",
     Experiencia: "Mi balance personal y conclusiones finales sobre toda esta experiencia."
+  };
+  const mensajesTarjetas = {
+    "Mi segunda pasión": "Quiere un dato adicional??? mi juego favorito es Red Dead Redemtion 2 :)",
+    "Interés por tema de I.A": "La inteligencia artificial lo cambio todo, por cierto la I.A que mas uso es Gemini",
+    "Libros y demás": "Actualmente no leo mucho, pero mi libro favorito es (La isla del tesoro de Julio Verne)",
+    "Peliculas - series": " Las series y peliculas son lo mejor, mi pelicula favorita es World War Z "
   };
 
   let seccionActiva = "";
+  let bloqueadoPorClic = false; 
 
   function animarSalto() {
     if (!personajeEl) return;
@@ -228,7 +236,45 @@ document.addEventListener("DOMContentLoaded", () => {
     personajeEl.classList.add("salto");
   }
 
+  function mostrarMensajeMascota(nuevoTexto) {
+    if (!textoEl || !globoEl) return;
+    textoEl.textContent = nuevoTexto;
+    globoEl.classList.remove("globo-oculto");
+    animarSalto();
+  }
+  document.addEventListener("click", (e) => {
+
+    const tarjeta = e.target.closest(".card, .tarjeta, .interes-card, .box, [class*='card'], [class*='tarjeta']");
+    
+    if (!tarjeta || e.target.closest("#asistente-mascota")) return;
+    const tituloEl = tarjeta.querySelector("h2, h3, h4, strong");
+    const tituloTexto = tituloEl ? tituloEl.textContent.trim() : "";
+    let mensajeFinal = mensajesTarjetas[tituloTexto];
+
+    if (!mensajeFinal) {
+      for (const clave in mensajesTarjetas) {
+        if (tituloTexto.toLowerCase().includes(clave.toLowerCase())) {
+          mensajeFinal = mensajesTarjetas[clave];
+          break;
+        }
+      }
+    }
+    if (!mensajeFinal && tituloTexto) {
+      mensajeFinal = `¡Buena elección! Estás revisando "${tituloTexto}". Sigue explorando las demás tarjetas.`;
+    }
+
+    if (mensajeFinal) {
+      mostrarMensajeMascota(mensajeFinal);
+    
+      bloqueadoPorClic = true;
+      setTimeout(() => {
+        bloqueadoPorClic = false;
+      }, 5000);
+    }
+  });
   function actualizarMensajeScroll() {
+    if (bloqueadoPorClic) return;
+
     const scrollPos = window.scrollY + window.innerHeight * 0.45;
 
     for (const id in mensajesSecciones) {
@@ -240,9 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (scrollPos >= top && scrollPos < top + height) {
           if (seccionActiva !== id) {
             seccionActiva = id;
-            textoEl.textContent = mensajesSecciones[id];
-            globoEl.classList.remove("globo-oculto");
-            animarSalto();
+            mostrarMensajeMascota(mensajesSecciones[id]);
           }
           break;
         }
