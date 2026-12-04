@@ -405,6 +405,18 @@
                                 </p>
                             </div>
                         </article>
+                        <article class="tarjeta-actividad">
+                            <img src="noseee.png" alt="Actividad 4" class="foto-actividad">
+                            <div class="contenido-actividad">
+                                <h2> Actividad : Firma correo </h2>
+                                <hr>
+                                <p class="descripcion">
+                                    Esta actividad no fue nada fuera de lo comun, ya que en esta actividad teniamos que poner la firma en nuestro correo institucional,
+                                    para esto la profesora nos explico elpaso a paso de como hacerlo, siendo el primero paso entrar a ajustes, para despues darle a todos los justes,
+                                    depues bajar hasta encontrar la firma y poner o redactor lo que queramos para que aparezca al final del correo.
+                                </p>
+                            </div>
+                        </article>
                     </div>
                 </section>
                 <section id="Mi_experiencia_curso" class="Mi_experiencia_curso">
@@ -455,6 +467,50 @@
                             </div>
                         </div>
                     </div>
+                    <section id="encuesta-final" class="encuesta-box">
+                        <p class="encuesta-pregunta">¿Te gustó el artículo?</p>
+                        <div class="encuesta-botones">
+                            <div class="columna-btn">
+                                <button type="button" id="btn-si" class="btn-encuesta btn-si">Sí</button>
+                            </div>
+                            <div class="columna-btn">
+                                <button type="button" id="btn-no" class="btn-encuesta btn-no">No</button>
+                                <span class="texto-sorpresa">presiona para sorpresa</span>
+                            </div>
+                        </div>
+                    </section>
+                    <div id="pantalla-blanca" class="pantalla-blanca">
+                        <h2 id="mensaje-triste" class="mensaje-triste">entonces no lo leas :(</h2>
+                        <button type="button" id="btn-restaurar" class="btn-restaurar oculto">Volver a mostrar el portafolio</button>
+                    </div>
+                    <script>
+                    (function() {
+                        const encuestaBox = document.getElementById("encuesta-final");
+                        const btnSi = document.getElementById("btn-si");
+                        const btnNo = document.getElementById("btn-no");
+                        const pantallaBlanca = document.getElementById("pantalla-blanca");
+                        const btnRestaurar = document.getElementById("btn-restaurar");
+                        let temporizadorRestaurar = null;
+                        btnSi.addEventListener("click", function() {
+                            encuestaBox.classList.add("cerrada");
+                        });
+                        btnNo.addEventListener("click", function() {
+                            btnRestaurar.classList.add("oculto");
+                            pantallaBlanca.classList.add("activa");
+                            clearTimeout(temporizadorRestaurar);
+                            temporizadorRestaurar = setTimeout(function() {
+                                btnRestaurar.classList.remove("oculto");
+                            }, 5000);
+                        });
+                        btnRestaurar.addEventListener("click", function() {
+                            pantallaBlanca.classList.remove("activa");
+                            document.body.classList.add("restaurando-pagina");
+                            setTimeout(function() {
+                                document.body.classList.remove("restaurando-pagina");
+                            }, 1000);
+                        });
+                        })();
+                    </script>
                 </section>
             </main>
         </section>
@@ -466,7 +522,7 @@
     <audio id="musica-fondo" src="Musica.mp3" loop preload="auto"></audio>
     <button id="btn-musica" title="Reproducir o pausar música">▶️</button>
     <script src="script.js"></script>
-    <!-- Asistente Mascota con mensajes al hacer scroll -->
+
 <style>
   #asistente-mascota {
     position: fixed !important;
@@ -583,7 +639,6 @@
     #asistente-mascota { display: none !important; }
   }
 </style>
-
 <div id="asistente-mascota">
   <div id="globo-mensaje" class="globo-mascota">
     <button id="cerrar-globo" title="Ocultar mensaje">×</button>

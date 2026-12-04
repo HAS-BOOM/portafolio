@@ -307,3 +307,49 @@ document.addEventListener("DOMContentLoaded", () => {
     animarSalto();
   });
 });
+const encuestaBox = document.getElementById("encuesta-final");
+  const btnSi = document.getElementById("btn-si");
+  const btnNo = document.getElementById("btn-no");
+  const contenedorSecreto = document.getElementById("contenedor-secreto");
+  const btnSecreto = document.getElementById("btn-secreto");
+  const pantallaBlanca = document.getElementById("pantalla-blanca");
+  const btnRestaurar = document.getElementById("btn-restaurar");
+
+  let temporizadorRestaurar = null;
+
+  if (btnSi && btnNo) {
+    // Si presiona "Sí": cierra la tarjeta con animación
+    btnSi.addEventListener("click", () => {
+      encuestaBox.classList.add("cerrada");
+    });
+
+    // Si presiona "No": muestra el botón de animación secreta
+    btnNo.addEventListener("click", () => {
+      contenedorSecreto.classList.remove("oculto");
+    });
+
+    // Si presiona "Animación secreta": todo se vuelve blanco
+    btnSecreto.addEventListener("click", () => {
+      btnRestaurar.classList.add("oculto");
+      pantallaBlanca.classList.add("activa");
+
+      // A los 5 segundos aparece el botón para volver
+      clearTimeout(temporizadorRestaurar);
+      temporizadorRestaurar = setTimeout(() => {
+        btnRestaurar.classList.remove("oculto");
+      }, 5000);
+    });
+
+    // Al presionar el botón para volver: restaura la página con animación
+    btnRestaurar.addEventListener("click", () => {
+      pantallaBlanca.classList.remove("activa");
+      document.body.classList.add("restaurando-pagina");
+
+      // Oculta de nuevo el botón secreto por si vuelven a probar
+      contenedorSecreto.classList.add("oculto");
+
+      setTimeout(() => {
+        document.body.classList.remove("restaurando-pagina");
+      }, 1000);
+    });
+  }
