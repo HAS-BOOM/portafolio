@@ -26,7 +26,7 @@ body {
     max-width: 1000px;
     width: 100%;
     margin: 0 auto;
-    background: linear-gradient(to bottom, #161515 0%, #f8f3f3 50%, #0c0b0b 100%);
+    background: linear-gradient(to bottom, #000000 0%, #ffeeee 50%, #000000 100%);
     background-attachment: fixed;
     min-height: 100vh;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
@@ -389,11 +389,60 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
     transition: transform 0.2s ease, background 0.2s ease;
 }
 
+.contenedor-btn-musica {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  z-index: 9999;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 #btn-musica {
-    left: 25px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aviso-musica {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0; 
+  white-space: nowrap;
+  background-color: #18181b;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #3f3f46;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  animation: flotarAviso 1.8s infinite alternate ease-in-out;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.aviso-musica::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 18px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #18181b transparent transparent transparent;
+}
+
+.aviso-musica.oculto {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+@keyframes flotarAviso {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-4px); }
 }
 
 #btn-arriba {
@@ -402,7 +451,7 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
 }
 
 #btn-musica:hover, #btn-arriba:hover {
-    background: #000000;
+    background: #ffffff;
     transform: translateY(-4px);
 }
 .Actividades {
@@ -436,23 +485,77 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
 }
 
 .tarjeta-actividad {
+    position: relative;
     width: 100%;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(10px);
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    border: 2px solid #18181b;
+    border-top: 6px solid #09090b;
     display: flex;
     flex-direction: column;
     cursor: pointer;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                box-shadow 0.35s ease, 
+                border-color 0.35s ease;
+}
+
+.tarjeta-actividad::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0%;
+    height: 4px;
+    background: #ffffff;
+    transform: translateX(-50%);
+    transition: width 0.4s ease;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.tarjeta-actividad::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.75),
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: left 0.65s ease;
+    z-index: 2;
+    pointer-events: none;
 }
 
 .tarjeta-actividad:hover,
 .tarjeta-actividad.activa {
-    transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+    transform: translateY(-7px) scale(1.02);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+    border-color: #71717a;
+}
+
+.tarjeta-actividad:hover::before,
+.tarjeta-actividad.activa::before {
+    width: 100%;
+}
+
+.tarjeta-actividad:hover::after,
+.tarjeta-actividad.activa::after {
+    left: 150%;
+}
+
+.tarjeta-actividad:nth-child(even) {
+    background: rgba(244, 244, 245, 0.94);
+    border-color: #3f3f46;
+    border-top-color: #27272a;
 }
 
 .foto-actividad {
@@ -669,150 +772,355 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
     letter-spacing: 0.5px;
     text-transform: uppercase;
 }
+
+/* =========================================================
+   9 DISEÑOS MONOCROMÁTICOS CON ANIMACIONES SUTILES POR TEMA
+   ========================================================= */
+
+/* --- CLASE 1: Blanco Hielo con Destello Metálico Diagonal --- */
 #clase-1 .card-front {
-    border-top: 5px solid #0077b6;
-    background: linear-gradient(160deg, #ffffff 70%, #e0f4ff 100%);
-}
-#clase-1 .badge-clase {
-    background: #caf0f8;
-    color: #0077b6;
-}
-#clase-1 .card-back {
-    border: 2px solid #0077b6;
-    box-shadow: 0 8px 22px rgba(0, 119, 182, 0.25);
-}
-#clase-2 .card-front {
-    border-top: 5px solid #10b981;
+    background: linear-gradient(155deg, #ffffff 65%, #e2e8f0 100%);
+    color: #09090b;
+    border: 1.5px solid #cbd5e1;
+    border-top: 5px solid #09090b;
     overflow: hidden;
 }
-#clase-2 .badge-clase {
-    background: #d1fae5;
-    color: #065f46;
+#clase-1 .card-front::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+    transform: skewX(-25deg);
+    animation: destelloPlata 4.5s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes destelloPlata {
+    0%, 60% { left: -120%; }
+    100% { left: 160%; }
+}
+#clase-1 .card-front h2 { color: #09090b; }
+#clase-1 .card-front p { color: #3f3f46; }
+#clase-1 .badge-clase {
+    background: #09090b;
+    color: #ffffff;
+}
+#clase-1 .card-back {
+    background: #111113;
+    color: #ffffff;
+    border: 2px solid #e2e8f0;
+}
+#clase-1 .card-back .descripcion { color: #f4f4f5 !important; }
+
+/* --- CLASE 2: Negro Azabache con Línea Escáner Blanca (Check-in QR) --- */
+#clase-2 .card-front {
+    background: linear-gradient(155deg, #18181b 0%, #09090b 100%);
+    color: #ffffff;
+    border: 1.5px solid #3f3f46;
+    border-top: 5px solid #ffffff;
+    overflow: hidden;
 }
 #clase-2 .card-front::after {
     content: "";
     position: absolute;
     left: 0;
-    top: -10%;
+    top: 10%;
     width: 100%;
-    height: 3px;
-    background: #10b981;
-    box-shadow: 0 0 12px #10b981, 0 0 20px #10b981;
-    animation: escanerQR 2.8s ease-in-out infinite;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffffff, transparent);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    animation: escanerBlanco 3.2s ease-in-out infinite;
+    pointer-events: none;
 }
-@keyframes escanerQR {
-    0%, 100% { top: 8%; opacity: 0.2; }
-    50% { top: 92%; opacity: 1; }
+@keyframes escanerBlanco {
+    0%, 100% { top: 12%; opacity: 0.15; }
+    50% { top: 88%; opacity: 0.9; }
+}
+#clase-2 .card-front h2 { color: #ffffff; }
+#clase-2 .card-front p { color: #d4d4d8; }
+#clase-2 .badge-clase {
+    background: #ffffff;
+    color: #09090b;
+    font-weight: 700;
 }
 #clase-2 .card-back {
-    border: 2px solid #10b981;
-    box-shadow: 0 8px 22px rgba(16, 185, 129, 0.25);
+    background: #ffffff;
+    color: #09090b;
+    border: 2px solid #18181b;
 }
+#clase-2 .card-back h2 { color: #09090b; }
+#clase-2 .card-back .descripcion { color: #18181b !important; }
+
+/* --- CLASE 3: Gris Pizarra Oscuro con Líneas de Terminal (System Reboot) --- */
 #clase-3 .card-front {
-    background: #181825;
-    color: #cdd6f4;
-    border: 1px solid #313244;
-    border-top: 5px solid #a6e3a1;
+    background: linear-gradient(160deg, #27272a 0%, #18181b 100%);
+    color: #fafafa;
+    border: 1.5px solid #52525b;
+    border-top: 5px solid #d4d4d8;
+    overflow: hidden;
 }
-#clase-3 .card-front h2 {
-    color: #a6e3a1;
-    font-family: monospace;
+#clase-3 .card-front::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+    animation: scanlinesTerminal 8s linear infinite;
+    pointer-events: none;
 }
+@keyframes scanlinesTerminal {
+    from { background-position: 0 0; }
+    to { background-position: 0 40px; }
+}
+#clase-3 .card-front h2 { color: #ffffff; font-family: monospace; }
+#clase-3 .card-front p { color: #a1a1aa; }
 #clase-3 .badge-clase {
-    background: rgba(166, 227, 161, 0.15);
-    color: #a6e3a1;
+    background: #3f3f46;
+    color: #ffffff;
+    border: 1px solid #71717a;
     font-family: monospace;
 }
 #clase-3 .card-back {
-    border: 2px solid #1e1e2e;
-    box-shadow: 0 8px 22px rgba(24, 24, 37, 0.35);
+    background: #f4f4f5;
+    color: #18181b;
+    border: 2px solid #27272a;
 }
+#clase-3 .card-back h2 { color: #09090b; }
+#clase-3 .card-back .descripcion { color: #18181b !important; }
+
+/* --- CLASE 4: Blanco Puro con Latido en el Badge (Eustrés vs Distrés) --- */
 #clase-4 .card-front {
-    border-top: 5px solid #e11d48;
-    background: linear-gradient(160deg, #ffffff 75%, #ffe4e6 100%);
+    background: linear-gradient(165deg, #ffffff 50%, #d4d4d8 100%);
+    color: #18181b;
+    border: 1.5px solid #a1a1aa;
+    border-top: 5px solid #3f3f46;
 }
+#clase-4 .card-front h2 { color: #09090b; }
+#clase-4 .card-front p { color: #3f3f46; }
 #clase-4 .badge-clase {
-    background: #ffe4e6;
-    color: #be123c;
-    animation: pulsoEstres 1.6s infinite;
+    background: #27272a;
+    color: #ffffff;
+    animation: latidoSuave 2.2s ease-in-out infinite;
 }
-@keyframes pulsoEstres {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.08); }
+@keyframes latidoSuave {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(39, 39, 42, 0.35); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(39, 39, 42, 0); }
 }
 #clase-4 .card-back {
-    border: 2px solid #e11d48;
-    box-shadow: 0 8px 22px rgba(225, 29, 72, 0.22);
+    background: #18181b;
+    color: #fafafa;
+    border: 2px solid #d4d4d8;
 }
+#clase-4 .card-back .descripcion { color: #f4f4f5 !important; }
 
+/* --- CLASE 5: Gris Plata Metálico con Barra de Progreso de Tiempo --- */
 #clase-5 .card-front {
-    border-top: 5px solid #d97706;
-    background: linear-gradient(160deg, #ffffff 75%, #fef3c7 100%);
-}
-#clase-5 .badge-clase {
-    background: #fef3c7;
-    color: #b45309;
-}
-#clase-5 .card-back {
-    border: 2px solid #d97706;
-    box-shadow: 0 8px 22px rgba(217, 119, 6, 0.25);
-}
-
-#clase-6 .card-front {
-    border-top: 5px solid #7c3aed;
-    background: linear-gradient(160deg, #ffffff 70%, #ede9fe 100%);
-}
-#clase-6 .badge-clase {
-    background: #ede9fe;
-    color: #5b21b6;
-}
-#clase-6 .card-back {
-    border: 2px solid #7c3aed;
-    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.28);
-}
-
-#clase-7 .card-front {
-    border-top: 5px solid #c8102e;
-    background-color: #ffffff;
-    background-image: 
-        linear-gradient(rgba(200, 16, 46, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(200, 16, 46, 0.05) 1px, transparent 1px);
-    background-size: 20px 20px;
-}
-#clase-7 .badge-clase {
-    background: #fde8eb;
-    color: #c8102e;
-    border: 1px solid rgba(200, 16, 46, 0.25);
-}
-#clase-7 .card-back {
-    border: 2px solid #c8102e;
-    box-shadow: 0 8px 25px rgba(200, 16, 46, 0.25);
-}
-
-#clase-8 .card-front {
-    border-top: 5px solid #c8102e;
-    border-bottom: 4px solid #0284c7;
-    background-color: #ffffff;
-    background-image: radial-gradient(rgba(2, 132, 199, 0.16) 1.2px, transparent 1.2px);
-    background-size: 16px 16px;
+    background: linear-gradient(145deg, #e4e4e7 0%, #a1a1aa 100%);
+    color: #09090b;
+    border: 1.5px solid #71717a;
+    border-top: 5px solid #18181b;
     overflow: hidden;
 }
-
-#clase-8 .badge-clase {
-    background: linear-gradient(90deg, #fde8eb, #e0f2fe);
-    color: #9f1239;
-    border: 1px solid rgba(2, 132, 199, 0.35);
+#clase-5 .card-front::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: #18181b;
+    animation: barraTiempo 5s ease-in-out infinite;
+    pointer-events: none;
 }
+@keyframes barraTiempo {
+    0% { width: 0%; opacity: 0.4; }
+    50% { width: 100%; opacity: 1; }
+    100% { width: 0%; opacity: 0.4; }
+}
+#clase-5 .card-front h2 { color: #09090b; }
+#clase-5 .card-front p { color: #27272a; }
+#clase-5 .badge-clase {
+    background: #18181b;
+    color: #f4f4f5;
+}
+#clase-5 .card-back {
+    background: #09090b;
+    color: #ffffff;
+    border: 2px solid #a1a1aa;
+}
+#clase-5 .card-back .descripcion { color: #f4f4f5 !important; }
 
+/* --- CLASE 6: Negro Grafito con Brillo Respirando (Estudio Activo) --- */
+#clase-6 .card-front {
+    background: radial-gradient(circle at top left, #3f3f46 0%, #121215 100%);
+    color: #ffffff;
+    border: 1.5px solid #71717a;
+    border-top: 5px solid #e4e4e7;
+    animation: respiracionGrafito 4s ease-in-out infinite;
+}
+@keyframes respiracionGrafito {
+    0%, 100% { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); border-color: #52525b; }
+    50% { box-shadow: 0 10px 26px rgba(255, 255, 255, 0.14); border-color: #d4d4d8; }
+}
+#clase-6 .card-front h2 { color: #ffffff; }
+#clase-6 .card-front p { color: #d4d4d8; }
+#clase-6 .badge-clase {
+    background: #e4e4e7;
+    color: #09090b;
+    font-weight: 700;
+}
+#clase-6 .card-back {
+    background: #fafafa;
+    color: #09090b;
+    border: 2px solid #3f3f46;
+}
+#clase-6 .card-back h2 { color: #09090b; }
+#clase-6 .card-back .descripcion { color: #18181b !important; }
+
+/* --- CLASE 7: Blanco Nieve con Cuadrícula Arquitectónica en Movimiento --- */
+#clase-7 .card-front {
+    background-color: #ffffff;
+    background-image: 
+        linear-gradient(rgba(24, 24, 27, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 24, 27, 0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #09090b;
+    border: 2px solid #18181b;
+    border-top: 6px solid #09090b;
+    animation: moverCuadricula 12s linear infinite;
+}
+@keyframes moverCuadricula {
+    from { background-position: 0 0; }
+    to { background-position: 40px 40px; }
+}
+#clase-7 .card-front h2 { color: #09090b; }
+#clase-7 .card-front p { color: #52525b; }
+#clase-7 .badge-clase {
+    background: #f4f4f5;
+    color: #09090b;
+    border: 1.5px solid #09090b;
+    font-weight: 700;
+}
+#clase-7 .card-back {
+    background: #141417;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+#clase-7 .card-back .descripcion { color: #f4f4f5 !important; }
+
+/* --- CLASE 8: Gris Humo Medio con Ondas Concéntricas (Investigación) --- */
+#clase-8 .card-front {
+    background: linear-gradient(160deg, #52525b 0%, #27272a 100%);
+    color: #ffffff;
+    border: 1.5px solid #a1a1aa;
+    border-top: 5px solid #ffffff;
+    overflow: hidden;
+}
 #clase-8 .card-front::after {
     content: "";
     position: absolute;
-    width: 140px;
-    height: 140px;
+    width: 110px;
+    height: 110px;
     border-radius: 50%;
-    border: 2px solid rgba(2, 132, 199, 0.25);
-    animation: pulsoInvestigacion 3s ease-out infinite;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    animation: ondaBlanca 3.5s ease-out infinite;
     pointer-events: none;
+}
+@keyframes ondaBlanca {
+    0% { transform: scale(0.6); opacity: 0.7; }
+    100% { transform: scale(2.1); opacity: 0; }
+}
+#clase-8 .card-front h2 { color: #ffffff; }
+#clase-8 .card-front p { color: #e4e4e7; }
+#clase-8 .badge-clase {
+    background: #ffffff;
+    color: #18181b;
+    font-weight: 700;
+}
+#clase-8 .card-back {
+    background: #ffffff;
+    color: #09090b;
+    border: 2px solid #52525b;
+}
+#clase-8 .card-back h2 { color: #09090b; }
+#clase-8 .card-back .descripcion { color: #18181b !important; }
+
+/* --- CLASE 9: Degradado Blanco a Plata con Giro en X y Esfera Flotante --- */
+#clase-9 {
+    height: 360px; 
+    perspective: 1000px;
+}
+#clase-9 .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+    border-radius: 18px;
+}
+#clase-9:hover .card-inner,
+#clase-9:active .card-inner {
+    transform: rotateX(180deg) translateY(-4px) !important;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+#clase-9 .card-front,
+#clase-9 .card-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+#clase-9 .card-front {
+    border: 1.5px solid #71717a;
+    border-top: 5px solid #09090b;
+    background: linear-gradient(135deg, #ffffff 45%, #cbd5e1 100%);
+    color: #09090b;
+    overflow: hidden;
+}
+#clase-9 .card-front::after {
+    content: "";
+    position: absolute;
+    bottom: -25px;
+    right: -25px;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: rgba(9, 9, 11, 0.1);
+    animation: esferaPulso 3.8s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes esferaPulso {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+#clase-9 .card-front h2 { color: #09090b; }
+#clase-9 .card-front p { color: #27272a; }
+#clase-9 .badge-clase {
+    background: #09090b;
+    color: #ffffff;
+}
+#clase-9 .card-back {
+    transform: rotateX(180deg); 
+    background: #09090b;
+    color: #ffffff;
+    border: 2px solid #e4e4e7;
+    overflow-y: auto;
+    padding: 18px 16px;
+}
+#clase-9 .card-back .descripcion {
+    color: #f4f4f5 !important;
+    font-size: 0.82rem;
+    line-height: 1.45;
 }
 
 @keyframes pulsoInvestigacion {
@@ -826,11 +1134,6 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
     }
 }
 
-#clase-8 .card-back {
-    border: 2px solid #0284c7;
-    border-top: 5px solid #c8102e;
-    box-shadow: 0 8px 25px rgba(2, 132, 199, 0.25);
-}
 
 @media screen and (max-width: 768px) {
     .Lineas {
@@ -895,7 +1198,6 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
         max-width: 310px;
     }
 }
-/* Tarjeta blanca idéntica a las del portafolio */
 .encuesta-box {
   max-width: 520px;
   margin: 45px auto 20px auto;
@@ -958,7 +1260,6 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
   transform: translateY(-2px);
 }
 
-/* Botón Sí: sólido oscuro elegante */
 .btn-si {
   background-color: #18181b;
   color: #ffffff;

@@ -51,17 +51,6 @@ cartas.forEach(carta => {
         }
     });
 });
-const btnArriba = document.getElementById("btn-arriba");
-
-window.addEventListener("scroll", () => {
-    if (btnArriba) {
-        if (window.scrollY > 300) {
-            btnArriba.style.display = "block";
-        } else {
-            btnArriba.style.display = "none";
-        }
-    }
-});
 
 const musica = document.getElementById("musica-fondo");
 const btnMusica = document.getElementById("btn-musica");
@@ -69,8 +58,20 @@ const btnMusica = document.getElementById("btn-musica");
 if (musica && btnMusica) {
     musica.volume = 0.3;
 
+    const avisoMusica = document.createElement("span");
+    avisoMusica.textContent = "Si quieres música, presiónalo";
+    avisoMusica.className = "aviso-musica";
+
+    const contenedorMusica = document.createElement("div");
+    contenedorMusica.className = "contenedor-btn-musica";
+    btnMusica.parentNode.insertBefore(contenedorMusica, btnMusica);
+    contenedorMusica.appendChild(avisoMusica);
+    contenedorMusica.appendChild(btnMusica);
+
     btnMusica.addEventListener("click", (e) => {
         e.stopPropagation();
+
+        avisoMusica.classList.add("oculto");
 
         if (musica.paused) {
             musica.play()
@@ -318,29 +319,24 @@ const encuestaBox = document.getElementById("encuesta-final");
   let temporizadorRestaurar = null;
 
   if (btnSi && btnNo) {
-    // Si presiona "Sí": cierra la tarjeta con animación
     btnSi.addEventListener("click", () => {
       encuestaBox.classList.add("cerrada");
     });
 
-    // Si presiona "No": muestra el botón de animación secreta
     btnNo.addEventListener("click", () => {
       contenedorSecreto.classList.remove("oculto");
     });
 
-    // Si presiona "Animación secreta": todo se vuelve blanco
     btnSecreto.addEventListener("click", () => {
       btnRestaurar.classList.add("oculto");
       pantallaBlanca.classList.add("activa");
 
-      // A los 5 segundos aparece el botón para volver
       clearTimeout(temporizadorRestaurar);
       temporizadorRestaurar = setTimeout(() => {
         btnRestaurar.classList.remove("oculto");
       }, 5000);
     });
 
-    // Al presionar el botón para volver: restaura la página con animación
     btnRestaurar.addEventListener("click", () => {
       pantallaBlanca.classList.remove("activa");
       document.body.classList.add("restaurando-pagina");
@@ -353,3 +349,4 @@ const encuestaBox = document.getElementById("encuesta-final");
       }, 1000);
     });
   }
+  
