@@ -272,11 +272,12 @@ document.addEventListener("DOMContentLoaded", () => {
     Experiencia: "Mi balance personal y conclusiones finales sobre toda esta experiencia."
   };
   const mensajesTarjetas = {
-    "Mi segunda pasión": "Quiere un dato adicional??? mi juego favorito es Red Dead Redemtion 2 :)",
+    "Mi segunda pasión": "Quiere un dato adicional??? mi juego favorito es Red Dead Redemtion 2 y mi primer consola fue una Xbox 360 :)",
     "Interés por tema de I.A": "La inteligencia artificial lo cambio todo, por cierto la I.A que mas uso es Gemini",
     "Libros y demás": "Actualmente no leo mucho, pero mi libro favorito es (La isla del tesoro de Julio Verne)",
     "Peliculas - series": " Las series y peliculas son lo mejor, mi pelicula favorita es World War Z ",
     "Musiquita": "Actualmente mi cancion favorita es (Time in the battle)",
+    "ingles": "Me gusta mucho el ingles, me intereso desde: Call of Duty: Moder Warfare 2 (2009) "
   };
 
   let seccionActiva = "";

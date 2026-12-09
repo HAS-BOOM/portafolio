@@ -35,8 +35,8 @@
                 <p class="present-content">
                     En este portafolio institucional podran encontrar algo de informacion sobre mi, ademas de encontrar
                     un pequeño resumen sobre las clases,
-                    actividades, experiencia durante el curso, un pequeño apartado detallando mis diferentes gustos,
-                    y como me senti o que resultados obtuve al finalizar el curso.
+                    actividades, experiencia durante el curso, un pequeño apartado detallando mis diferentes gustosy 
+                    como me senti o que resultados obtuve al finalizar el curso.
                 </p>
                 <video class="Imagen_introduccion" autoplay loop muted playsinline>
                     <source src="Ibai.mp4" type="video/mp4">
@@ -672,71 +672,83 @@
   </div>
 </div>
 <style>
-
-#Durante_las_clases .card-back {
+/* =========================================================
+   1. ACOMODO DE TEXTO E IMAGEN (SOLO EN #Durante_las_clases)
+   ========================================================= */
+#Durante_las_clases .nombre_carta .card-back {
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
     align-items: center !important;
     padding: 14px 14px 12px 14px !important;
     box-sizing: border-box !important;
-    gap: 6px !important;
+    gap: 5px !important;
     overflow: hidden !important;
 }
 
-#Durante_las_clases .card-back h2 {
+#Durante_las_clases .nombre_carta .card-back h2 {
     position: static !important;
     margin: 0 !important;
     font-size: 1.05rem !important;
     flex-shrink: 0 !important;
 }
 
-#Durante_las_clases .card-back hr {
+#Durante_las_clases .nombre_carta .card-back hr {
     width: 55% !important;
     margin: 0 !important;
     flex-shrink: 0 !important;
 }
 
-#Durante_las_clases .card-back .descripcion {
+#Durante_las_clases .nombre_carta .card-back .descripcion {
     margin: 0 !important;
     font-size: 0.76rem !important;
     line-height: 1.32 !important;
     overflow-y: auto !important;
-    max-height: 54% !important;
+    max-height: 50% !important;
     padding-right: 4px !important;
 }
 
-#Durante_las_clases .card-back .descripcion::-webkit-scrollbar {
+#Durante_las_clases .nombre_carta .card-back .descripcion::-webkit-scrollbar {
     width: 4px !important;
 }
 
-#Durante_las_clases .card-back .descripcion::-webkit-scrollbar-thumb {
+#Durante_las_clases .nombre_carta .card-back .descripcion::-webkit-scrollbar-thumb {
     background: rgba(130, 130, 130, 0.45) !important;
     border-radius: 4px !important;
 }
 
-#Durante_las_clases .card-back img {
+#Durante_las_clases .nombre_carta .card-back img {
     position: static !important;
     display: block !important;
     margin: auto !important;
     width: auto !important;
     max-width: 82% !important;
     height: auto !important;
-    max-height: 92px !important;
+    max-height: 88px !important;
     object-fit: contain !important;
     border-radius: 10px !important;
     flex-shrink: 0 !important;
 }
 
+/* =========================================================
+   2. HABILITAR ZOOM AL CLIC EN #Durante_las_clases Y #Mi_experiencia_curso
+   ========================================================= */
 #Durante_las_clases .nombre_carta:hover .card-back,
 #Durante_las_clases .nombre_carta.volteada .card-back,
 #Durante_las_clases .nombre_carta.flipped .card-back,
-#Durante_las_clases .nombre_carta.activa .card-back {
+#Durante_las_clases .nombre_carta.activa .card-back,
+#Mi_experiencia_curso .nombre_carta:hover .card-back,
+#Mi_experiencia_curso .nombre_carta.volteada .card-back,
+#Mi_experiencia_curso .nombre_carta.flipped .card-back,
+#Mi_experiencia_curso .nombre_carta.activa .card-back {
     pointer-events: auto !important;
     z-index: 10 !important;
     cursor: zoom-in !important;
 }
 
+/* =========================================================
+   3. MODAL AMPLIADO (ZOOM)
+   ========================================================= */
 .modal-carta-overlay {
     position: fixed;
     inset: 0;
@@ -770,7 +782,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
 }
 
 .modal-carta-cerrar {
@@ -792,6 +804,13 @@
     margin: 0;
     font-size: 1.65rem;
     color: #ffffff;
+}
+
+.modal-carta-fecha {
+    font-size: 0.9rem;
+    color: #38bdf8;
+    font-weight: 600;
+    margin: -4px 0 0 0;
 }
 
 .modal-carta-contenido hr {
@@ -825,11 +844,13 @@
     <div class="modal-carta-contenido">
         <button type="button" class="modal-carta-cerrar" id="cerrar-modal-carta">✕</button>
         <h2 id="modal-carta-titulo"></h2>
+        <span id="modal-carta-fecha" class="modal-carta-fecha"></span>
         <hr>
         <p id="modal-carta-texto"></p>
         <img id="modal-carta-img" src="" alt="Imagen ampliada">
     </div>
 </div>
+
 <script>
 (function () {
     const modal = document.getElementById("modal-carta-global");
@@ -844,7 +865,8 @@
     document.addEventListener("click", function (e) {
         if (e.target.closest("#modal-carta-global")) return;
 
-        const tarjeta = e.target.closest("#Durante_las_clases .nombre_carta, #Durante_las_clases .card");
+        // Habilita el zoom tanto en Clases como en Mi experiencia en el curso
+        const tarjeta = e.target.closest("#Durante_las_clases .nombre_carta, #Mi_experiencia_curso .nombre_carta");
         if (!tarjeta) return;
 
         const back = tarjeta.querySelector(".card-back");
@@ -865,6 +887,16 @@
         e.preventDefault();
 
         document.getElementById("modal-carta-titulo").textContent = back.querySelector("h2")?.textContent || "";
+
+        const fechaEl = back.querySelector(".date");
+        const modalFecha = document.getElementById("modal-carta-fecha");
+        if (fechaEl && fechaEl.textContent.trim() !== "") {
+            modalFecha.textContent = fechaEl.textContent.trim();
+            modalFecha.style.display = "block";
+        } else {
+            modalFecha.style.display = "none";
+        }
+
         document.getElementById("modal-carta-texto").textContent = back.querySelector(".descripcion")?.textContent || "";
 
         const img = back.querySelector("img");
