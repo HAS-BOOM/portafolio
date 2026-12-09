@@ -756,6 +756,119 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
     filter: blur(8px);
     pointer-events: none;
 }
+
+#musica .card-front {
+    z-index: 2;
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    cursor: pointer;
+    transition:
+        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s ease 0.35s,
+        filter 0.6s ease;
+}
+
+#musica .card-front.disco-vinilo {
+    animation: vibracionBajo 0.35s ease;
+    transform: rotate(360deg) scale(0.25);
+    filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes vibracionBajo {
+    0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8); }
+    40%  { transform: scale(1.07); box-shadow: 0 0 28px 10px rgba(255, 255, 255, 0.45); }
+    70%  { transform: scale(0.96); }
+    100% { transform: scale(1); }
+}
+
+#musica .card-back h2 {
+    margin-top: 6px;
+    margin-bottom: 4px;
+}
+
+#musica .card-back hr {
+    margin: 4px auto;
+}
+
+#musica .card-back .descripcion {
+    font-size: 0.82rem;
+    line-height: 1.38;
+    padding: 0 14px 16px 14px;
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   TARJETA #ingles (INICIA BLANCA, SE PINTA AL HACER CLIC)
+   ========================================================= */
+
+#ingles .card-front {
+    z-index: 2;
+    opacity: 1;
+    cursor: pointer;
+    transition:
+        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s ease 0.55s,
+        filter 0.6s ease 0.45s;
+}
+
+/* Al hacer clic: primero toma los colores de EE. UU. y luego sale hacia el reverso */
+#ingles .card-front.animar-ingles {
+    background: linear-gradient(
+        135deg,
+        #0a3161 0%,
+        #0a3161 46%,
+        #ffffff 46%,
+        #ffffff 52%,
+        #b31942 52%,
+        #b31942 100%
+    ) !important;
+    border-color: #ffffff !important;
+    animation: banderaUsaSalida 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    pointer-events: none;
+}
+
+#ingles .card-front.animar-ingles h2,
+#ingles .card-front.animar-ingles p {
+    color: #ffffff !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes banderaUsaSalida {
+    0% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+    35% {
+        /* Pausa breve para que se aprecien los colores azul, blanco y rojo */
+        transform: scale(1.06) translateY(4px);
+        box-shadow: 0 0 28px 10px rgba(10, 49, 97, 0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.92) translateY(-65px);
+        filter: blur(8px);
+        opacity: 0;
+    }
+}
+
+#ingles .card-back h2 {
+    margin-top: 6px;
+    margin-bottom: 4px;
+}
+
+#ingles .card-back hr {
+    margin: 4px auto;
+}
+
+#ingles .card-back .descripcion {
+    font-size: 0.84rem;
+    line-height: 1.4;
+    padding: 0 14px 16px 14px;
+    margin-bottom: 0;
+}
+
 .Durante_las_clases .section-tittle {
     margin-bottom: 5px;
     padding-bottom: 0;
@@ -773,11 +886,6 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
     text-transform: uppercase;
 }
 
-/* =========================================================
-   9 DISEÑOS MONOCROMÁTICOS CON ANIMACIONES SUTILES POR TEMA
-   ========================================================= */
-
-/* --- CLASE 1: Blanco Hielo con Destello Metálico Diagonal --- */
 #clase-1 .card-front {
     background: linear-gradient(155deg, #ffffff 65%, #e2e8f0 100%);
     color: #09090b;
@@ -814,7 +922,6 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
 }
 #clase-1 .card-back .descripcion { color: #f4f4f5 !important; }
 
-/* --- CLASE 2: Negro Azabache con Línea Escáner Blanca (Check-in QR) --- */
 #clase-2 .card-front {
     background: linear-gradient(155deg, #18181b 0%, #09090b 100%);
     color: #ffffff;
@@ -853,7 +960,6 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
 #clase-2 .card-back h2 { color: #09090b; }
 #clase-2 .card-back .descripcion { color: #18181b !important; }
 
-/* --- CLASE 3: Gris Pizarra Oscuro con Líneas de Terminal (System Reboot) --- */
 #clase-3 .card-front {
     background: linear-gradient(160deg, #27272a 0%, #18181b 100%);
     color: #fafafa;
@@ -895,7 +1001,6 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
 #clase-3 .card-back h2 { color: #09090b; }
 #clase-3 .card-back .descripcion { color: #18181b !important; }
 
-/* --- CLASE 4: Blanco Puro con Latido en el Badge (Eustrés vs Distrés) --- */
 #clase-4 .card-front {
     background: linear-gradient(165deg, #ffffff 50%, #d4d4d8 100%);
     color: #18181b;
@@ -920,7 +1025,6 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
 }
 #clase-4 .card-back .descripcion { color: #f4f4f5 !important; }
 
-/* --- CLASE 5: Gris Plata Metálico con Barra de Progreso de Tiempo --- */
 #clase-5 .card-front {
     background: linear-gradient(145deg, #e4e4e7 0%, #a1a1aa 100%);
     color: #09090b;
@@ -957,7 +1061,6 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
 }
 #clase-5 .card-back .descripcion { color: #f4f4f5 !important; }
 
-/* --- CLASE 6: Negro Grafito con Brillo Respirando (Estudio Activo) --- */
 #clase-6 .card-front {
     background: radial-gradient(circle at top left, #3f3f46 0%, #121215 100%);
     color: #ffffff;
@@ -984,7 +1087,6 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
 #clase-6 .card-back h2 { color: #09090b; }
 #clase-6 .card-back .descripcion { color: #18181b !important; }
 
-/* --- CLASE 7: Blanco Nieve con Cuadrícula Arquitectónica en Movimiento --- */
 #clase-7 .card-front {
     background-color: #ffffff;
     background-image: 
@@ -1014,8 +1116,6 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
     border: 2px solid #ffffff;
 }
 #clase-7 .card-back .descripcion { color: #f4f4f5 !important; }
-
-/* --- CLASE 8: Gris Humo Medio con Ondas Concéntricas (Investigación) --- */
 #clase-8 .card-front {
     background: linear-gradient(160deg, #52525b 0%, #27272a 100%);
     color: #ffffff;
@@ -1052,7 +1152,6 @@ section:not(#mis_intereses) .nombre_carta:hover .card-inner {
 #clase-8 .card-back h2 { color: #09090b; }
 #clase-8 .card-back .descripcion { color: #18181b !important; }
 
-/* --- CLASE 9: Degradado Blanco a Plata con Giro en X y Esfera Flotante --- */
 #clase-9 {
     height: 360px; 
     perspective: 1000px;

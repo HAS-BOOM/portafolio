@@ -165,6 +165,40 @@ if (cartaLibros) {
     });
 }
 
+document.addEventListener("click", function (e) {
+    const frenteMusica = e.target.closest("#musica .card-front");
+    if (frenteMusica) {
+        frenteMusica.classList.add("disco-vinilo");
+        if (!window.audioMusicaCarta) {
+            window.audioMusicaCarta = new Audio("Musica.mp3");
+        }
+        window.audioMusicaCarta.currentTime = 0;
+        window.audioMusicaCarta.play().catch(() => {});
+        return;
+    }
+
+    const reversoMusica = e.target.closest("#musica .card-back");
+    if (reversoMusica) {
+        const frente = document.querySelector("#musica .card-front");
+        if (frente) frente.classList.remove("disco-vinilo");
+        if (window.audioMusicaCarta) window.audioMusicaCarta.pause();
+    }
+});
+
+document.addEventListener("click", function (e) {
+    const frenteIngles = e.target.closest("#ingles .card-front");
+    if (frenteIngles) {
+        frenteIngles.classList.add("animar-ingles");
+        return;
+    }
+
+    const reversoIngles = e.target.closest("#ingles .card-back");
+    if (reversoIngles) {
+        const frente = document.querySelector("#ingles .card-front");
+        if (frente) frente.classList.remove("animar-ingles");
+    }
+});
+
 const cartaIA = document.getElementById("carta-ia");
 if (cartaIA) {
     const portadaIA = cartaIA.querySelector(".card-front");
@@ -224,7 +258,8 @@ document.addEventListener("DOMContentLoaded", () => {
     "Mi segunda pasión": "Quiere un dato adicional??? mi juego favorito es Red Dead Redemtion 2 :)",
     "Interés por tema de I.A": "La inteligencia artificial lo cambio todo, por cierto la I.A que mas uso es Gemini",
     "Libros y demás": "Actualmente no leo mucho, pero mi libro favorito es (La isla del tesoro de Julio Verne)",
-    "Peliculas - series": " Las series y peliculas son lo mejor, mi pelicula favorita es World War Z "
+    "Peliculas - series": " Las series y peliculas son lo mejor, mi pelicula favorita es World War Z ",
+    "Musiquita": "Actualmente mi cancion favorita es (Time in the battle)",
   };
 
   let seccionActiva = "";
