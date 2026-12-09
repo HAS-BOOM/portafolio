@@ -77,6 +77,23 @@ if (musica && btnMusica) {
             musica.play()
                 .then(() => {
                     btnMusica.textContent = "⏸️";
+
+                    const globoMensaje = document.getElementById("globo-mensaje");
+                    const textoMascota = document.getElementById("texto-mascota");
+                    const personajeBtn = document.getElementById("personaje-btn");
+
+                    if (globoMensaje && textoMascota) {
+                        // Muestra el globo si estaba oculto y cambia el texto
+                        globoMensaje.classList.remove("globo-oculto");
+                        textoMascota.textContent = "La canción es de una serie llamada Loki de Marvel, la cual es una de mis favoritas.";
+
+                        // Activa la animación de salto del robot
+                        if (personajeBtn) {
+                            personajeBtn.classList.remove("salto");
+                            void personajeBtn.offsetWidth; // Reinicia la animación
+                            personajeBtn.classList.add("salto");
+                        }
+                    }
                 })
                 .catch((error) => {
                     console.error("Error al reproducir el audio:", error);
