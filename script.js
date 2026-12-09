@@ -402,4 +402,3 @@ const encuestaBox = document.getElementById("encuesta-final");
       }, 1000);
     });
   }
-  
