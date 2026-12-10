@@ -362,43 +362,71 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 const encuestaBox = document.getElementById("encuesta-final");
-  const btnSi = document.getElementById("btn-si");
-  const btnNo = document.getElementById("btn-no");
-  const contenedorSecreto = document.getElementById("contenedor-secreto");
-  const btnSecreto = document.getElementById("btn-secreto");
-  const pantallaBlanca = document.getElementById("pantalla-blanca");
-  const btnRestaurar = document.getElementById("btn-restaurar");
+const btnSi = document.getElementById("btn-si");
+const btnNo = document.getElementById("btn-no");
+const contenedorSecreto = document.getElementById("contenedor-secreto");
+const btnSecreto = document.getElementById("btn-secreto");
+const pantallaBlanca = document.getElementById("pantalla-blanca");
+const mensajeTriste = document.getElementById("mensaje-triste");
+const imagenPantalla = document.getElementById("imagen-pantalla");
+const btnRestaurar = document.getElementById("btn-restaurar");
 
-  let temporizadorRestaurar = null;
+let temporizadorRestaurar = null;
 
-  if (btnSi && btnNo) {
+function activarPantallaBlanca(texto, rutaImagen) {
+    if (mensajeTriste) mensajeTriste.textContent = texto;
+
+    if (imagenPantalla) {
+        if (rutaImagen) {
+            imagenPantalla.src = rutaImagen;
+            imagenPantalla.style.display = "block";
+        } else {
+            imagenPantalla.style.display = "none";
+            imagenPantalla.src = "";
+        }
+    }
+
+    btnRestaurar.classList.add("oculto");
+    pantallaBlanca.classList.add("activa");
+
+    clearTimeout(temporizadorRestaurar);
+    temporizadorRestaurar = setTimeout(() => {
+        btnRestaurar.classList.remove("oculto");
+    }, 5000);
+}
+
+if (btnSi && btnNo) {
     btnSi.addEventListener("click", () => {
-      encuestaBox.classList.add("cerrada");
     });
 
     btnNo.addEventListener("click", () => {
-      contenedorSecreto.classList.remove("oculto");
+        if (contenedorSecreto) {
+            contenedorSecreto.classList.remove("oculto");
+        } else {
+            activarPantallaBlanca("entonces no lo leas :(", "");
+        }
     });
+}
 
+if (btnSecreto) {
     btnSecreto.addEventListener("click", () => {
-      btnRestaurar.classList.add("oculto");
-      pantallaBlanca.classList.add("activa");
-
-      clearTimeout(temporizadorRestaurar);
-      temporizadorRestaurar = setTimeout(() => {
-        btnRestaurar.classList.remove("oculto");
-      }, 5000);
+        activarPantallaBlanca("entonces no lo leas :(", "");
     });
+}
 
+if (btnRestaurar) {
     btnRestaurar.addEventListener("click", () => {
-      pantallaBlanca.classList.remove("activa");
-      document.body.classList.add("restaurando-pagina");
+        pantallaBlanca.classList.remove("activa");
+        document.body.classList.add("restaurando-pagina");
 
-      // Oculta de nuevo el botón secreto por si vuelven a probar
-      contenedorSecreto.classList.add("oculto");
+        if (contenedorSecreto) {
+            contenedorSecreto.classList.add("oculto");
+        }
 
-      setTimeout(() => {
-        document.body.classList.remove("restaurando-pagina");
-      }, 1000);
+        setTimeout(() => {
+            document.body.classList.remove("restaurando-pagina");
+        }, 1000);
     });
-  }
+}
+
+
