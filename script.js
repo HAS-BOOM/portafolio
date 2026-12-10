@@ -397,7 +397,7 @@ function activarPantallaBlanca(texto, rutaImagen) {
 
 if (btnSi && btnNo) {
     btnSi.addEventListener("click", () => {
-        activarPantallaBlanca("excelente, si obtengo un 5.0 abra parte 2", "celebrando.jpn");
+        activarPantallaBlanca("excelente, si obtengo un 5.0 habra parte 2");
     });
 
     btnNo.addEventListener("click", () => {
